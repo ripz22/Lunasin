@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lunasin — Bayar Tagihan &amp; Isi Pulsa</title>
+<meta name="description" content="Lunasin: simulasi aplikasi pembayaran tagihan multi-layanan dan isi pulsa." />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- QR Code generator -->
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<!-- jsPDF for struk export -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ================= APP SHELL ================= -->
+<div class="app-shell">
+
+  <!-- Sidebar (desktop) / Bottom nav (mobile handled via CSS) -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="30" height="30">
+          <path d="M20 3 L35 11 V21 C35 30 28.5 35.6 20 37.5 C11.5 35.6 5 30 5 21 V11 Z" fill="var(--brand-mint)"/>
+          <path d="M13 20.5 L18 26 L28 14" stroke="var(--brand-deep)" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="brand-name">Lunasin</span>
+    </div>
+
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <a href="#dashboard" class="nav-item" data-route="dashboard"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
+      <a href="#tagihan" class="nav-item" data-route="tagihan"><i class="fa-solid fa-file-invoice-dollar"></i><span>Bayar Tagihan</span></a>
+      <a href="#spp" class="nav-item" data-route="spp"><i class="fa-solid fa-graduation-cap"></i><span>Biaya Kuliah</span></a>
+      <a href="#pulsa" class="nav-item" data-route="pulsa"><i class="fa-solid fa-signal"></i><span>Isi Pulsa</span></a>
+      <a href="#riwayat" class="nav-item" data-route="riwayat"><i class="fa-solid fa-clock-rotate-left"></i><span>Riwayat</span></a>
+      <a href="#profil" class="nav-item" data-route="profil"><i class="fa-solid fa-user"></i><span>Profil</span></a>
+      <a href="#faq" class="nav-item" data-route="faq"><i class="fa-solid fa-circle-question"></i><span>Bantuan</span></a>
+    </nav>
+
+    <button class="theme-toggle" id="theme-toggle" aria-label="Ganti tema gelap/terang">
+      <i class="fa-solid fa-moon"></i><span>Mode Gelap</span>
+    </button>
+  </aside>
+
+  <!-- Mobile bottom tab bar -->
+  <nav class="mobile-tabbar" aria-label="Navigasi mobile">
+    <a href="#dashboard" class="tab-item" data-route="dashboard"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
+    <a href="#tagihan" class="tab-item" data-route="tagihan"><i class="fa-solid fa-file-invoice-dollar"></i><span>Tagihan</span></a>
+    <a href="#pulsa" class="tab-item" data-route="pulsa"><i class="fa-solid fa-signal"></i><span>Pulsa</span></a>
+    <a href="#riwayat" class="tab-item" data-route="riwayat"><i class="fa-solid fa-clock-rotate-left"></i><span>Riwayat</span></a>
+    <a href="#profil" class="tab-item" data-route="profil"><i class="fa-solid fa-user"></i><span>Profil</span></a>
+  </nav>
+
+  <div class="app-main">
+    <header class="topbar">
+      <button class="hamburger" id="mobile-menu-btn" aria-label="Buka menu"><i class="fa-solid fa-bars"></i></button>
+      <h1 class="page-title" id="page-title">Beranda</h1>
+      <div class="topbar-right">
+        <div class="balance-chip" id="topbar-balance">
+          <i class="fa-solid fa-wallet"></i>
+          <span id="topbar-balance-amount">Rp0</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="view" class="view" tabindex="-1"></main>
+
+    <footer class="app-footer">
+      <span>&copy; 2026 Lunasin — Aplikasi simulasi, bukan layanan pembayaran nyata.</span>
+    </footer>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div id="toast-wrap" class="toast-wrap" aria-live="polite"></div>
+
+<!-- Modal root -->
+<div id="modal-root" class="modal-root"></div>
+
+<!-- Loading overlay -->
+<div id="loading-overlay" class="loading-overlay">
+  <div class="spinner" aria-hidden="true"></div>
+  <span>Memproses...</span>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/render.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
